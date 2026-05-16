@@ -1,0 +1,118 @@
+# VLAN Configuration Plan — NovaBridge Technologies
+
+This document describes the full VLAN design, trunk configuration, and access port assignments for the NovaBridge network. All configuration is written in Cisco IOS syntax and represents the planned production configuration.
+
+---
+
+## VLAN Summary Table
+
+| VLAN ID | Name         | Subnet            | Purpose                                          | IP Assignment |
+|---------|--------------|-------------------|--------------------------------------------------|---------------|
+| 10      | Development  | 192.168.10.0/24   | Engineering workstations                         | DHCP          |
+| 20      | HR-Finance   | 192.168.20.0/24   | HR and payroll systems — isolated                | DHCP          |
+| 30      | IT-Mgmt      | 192.168.30.0/24   | Sysadmin and management traffic                  | Static        |
+| 40      | Servers      | 192.168.40.0/24   | Domain Controller, File Server, DHCP server      | Static        |
+| 50      | DMZ          | 192.168.50.0/24   | Public-facing web server — demilitarised zone    | Static        |
+| 99      | Guest-WiFi   | 192.168.99.0/24   | Visitor and contractor WiFi — internet only      | DHCP          |
+| 999     | NATIVE-UNUSED| N/A               | Native VLAN (unused) — VLAN hopping prevention   | N/A           |
+
+---
+
+## VLAN Hopping Prevention
+
+The native VLAN on all trunk ports is set to **VLAN 999** — an unused VLAN with no SVI and no hosts. This is a CIS Benchmark recommended practice.
+
+**Why it matters:** By default, Cisco switches use VLAN 1 as the native VLAN, which carries untagged traffic across trunk links. An attacker with physical access to a switch can craft double-tagged 802.1Q frames targeting the native VLAN, bypassing VLAN segmentation. Setting the native VLAN to an unused, unpopulated VLAN closes this attack vector.
+
+```
+! Applied on all trunk interfaces
+switchport trunk native vlan 999
+```
+
+---
+
+## Trunk Port Design
+
+Trunk links carry multiple VLANs between switches and the firewall using 802.1Q encapsulation.
+
+```
+! Firewall uplink — carries all production VLANs
+interface GigabitEthernet0/1
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
+  switchport trunk allowed vlan 10,20,30,40,50,99
+  switchport trunk native vlan 999
+```
+
+**Principle of least privilege on trunks:** Each downlink trunk to an access switch carries only the VLANs that switch needs. For example, the trunk to the Dev floor access switch carries only VLAN 10 — not HR, IT, or Server VLANs. This limits the blast radius if an access switch is compromised or misconfigured.
+
+---
+
+## Access Port Design
+
+Access ports connect end-user devices (workstations, printers, phones) to the network. Each port carries exactly one VLAN.
+
+```
+! Development access port
+interface GigabitEthernet0/2
+  switchport mode access
+  switchport access vlan 10
+  spanning-tree portfast
+
+! HR access port
+interface GigabitEthernet0/11
+  switchport mode access
+  switchport access vlan 20
+  spanning-tree portfast
+```
+
+**PortFast:** Enabled on all access ports so workstations skip the STP listening/learning phases and get network access immediately on connection. PortFast must never be enabled on trunk ports — only access ports connected to end devices.
+
+---
+
+## Wireless VLAN Design
+
+The wireless controller broadcasts two SSIDs:
+
+| SSID             | Maps to VLAN | Authentication       | Access              |
+|------------------|--------------|----------------------|---------------------|
+| NovaBridge-Corp  | 10, 20, 30   | WPA3-Enterprise (AD) | Department-specific |
+| NovaBridge-Guest | 99           | Captive portal       | Internet only       |
+
+Corporate WiFi tags traffic to the correct department VLAN based on the user's Active Directory group membership. Guest WiFi tags all traffic to VLAN 99 unconditionally.
+
+---
+
+## Port Security Recommendations
+
+The following port security measures should be applied to all access ports in a production deployment:
+
+```
+! Example — enable port security on a Dev access port
+interface GigabitEthernet0/2
+  switchport port-security
+  switchport port-security maximum 2
+  switchport port-security violation restrict
+  switchport port-security mac-address sticky
+```
+
+- `maximum 2` — allows one workstation and one IP phone per port
+- `violation restrict` — drops frames from unknown MACs and logs the event (does not shut the port)
+- `mac-address sticky` — learns the first MAC address dynamically and saves it to running config
+
+---
+
+## Spanning Tree Protocol
+
+Rapid PVST+ (Per-VLAN Spanning Tree) is used across all VLANs. The core switch is the root bridge for all VLANs.
+
+```
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,99 priority 4096
+```
+
+Setting the priority to 4096 (lower than the default 32768) ensures the core switch is elected as root bridge, preventing loops and ensuring predictable traffic paths.
+
+---
+
+*Document maintained as part of the NovaBridge Technologies network design project.*

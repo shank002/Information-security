@@ -1,0 +1,97 @@
+ ssh -v watchman@192.168.122.1
+debug1: OpenSSH_10.2p1 Debian-6, OpenSSL 3.6.1 27 Jan 2026
+debug1: Reading configuration data /etc/ssh/ssh_config
+debug1: Reading configuration data /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf
+debug1: /etc/ssh/ssh_config line 21: Applying options for *
+debug1: Connecting to 192.168.122.1 [192.168.122.1] port 22.
+debug1: Connection established.
+debug1: no pubkey loaded from /home/elliot/.ssh/id_rsa
+debug1: identity file /home/elliot/.ssh/id_rsa type -1
+debug1: no identity pubkey loaded from /home/elliot/.ssh/id_rsa
+debug1: no pubkey loaded from /home/elliot/.ssh/id_ecdsa
+debug1: identity file /home/elliot/.ssh/id_ecdsa type -1
+debug1: no identity pubkey loaded from /home/elliot/.ssh/id_ecdsa
+debug1: no pubkey loaded from /home/elliot/.ssh/id_ecdsa_sk
+debug1: identity file /home/elliot/.ssh/id_ecdsa_sk type -1
+debug1: no identity pubkey loaded from /home/elliot/.ssh/id_ecdsa_sk
+debug1: no pubkey loaded from /home/elliot/.ssh/id_ed25519
+debug1: identity file /home/elliot/.ssh/id_ed25519 type -1
+debug1: no identity pubkey loaded from /home/elliot/.ssh/id_ed25519
+debug1: no pubkey loaded from /home/elliot/.ssh/id_ed25519_sk
+debug1: identity file /home/elliot/.ssh/id_ed25519_sk type -1
+debug1: no identity pubkey loaded from /home/elliot/.ssh/id_ed25519_sk
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Debian-6
+debug1: Remote protocol version 2.0, remote software version OpenSSH_10.0p2 Debian-7+deb13u2
+debug1: compat_banner: match: OpenSSH_10.0p2 Debian-7+deb13u2 pat OpenSSH* compat 0x04000000
+debug1: Authenticating to 192.168.122.1:22 as 'watchman'
+debug1: load_hostkeys: fopen /home/elliot/.ssh/known_hosts2: No such file or directory
+debug1: load_hostkeys: fopen /etc/ssh/ssh_known_hosts: No such file or directory
+debug1: load_hostkeys: fopen /etc/ssh/ssh_known_hosts2: No such file or directory
+debug1: SSH2_MSG_KEXINIT sent
+debug1: SSH2_MSG_KEXINIT received
+debug1: kex: algorithm: mlkem768x25519-sha256
+debug1: kex: host key algorithm: ssh-ed25519
+debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: expecting SSH2_MSG_KEX_ECDH_REPLY
+debug1: SSH2_MSG_KEX_ECDH_REPLY received
+debug1: Server host key: ssh-ed25519 SHA256:ItL8Vi217yxKMQ9Ycfiba/oZOH13kPrSwbJ5q96kIfk
+debug1: load_hostkeys: fopen /home/elliot/.ssh/known_hosts2: No such file or directory
+debug1: load_hostkeys: fopen /etc/ssh/ssh_known_hosts: No such file or directory
+debug1: load_hostkeys: fopen /etc/ssh/ssh_known_hosts2: No such file or directory
+debug1: Host '192.168.122.1' is known and matches the ED25519 host key.
+debug1: Found key in /home/elliot/.ssh/known_hosts:21
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3
+debug1: rekey out after 134217728 blocks
+debug1: SSH2_MSG_NEWKEYS sent
+debug1: Sending SSH2_MSG_EXT_INFO
+debug1: expecting SSH2_MSG_NEWKEYS
+debug1: ssh_packet_read_poll2: resetting read seqnr 3
+debug1: SSH2_MSG_NEWKEYS received
+debug1: rekey in after 134217728 blocks
+debug1: SSH2_MSG_EXT_INFO received
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256>
+debug1: kex_ext_info_check_ver: publickey-hostbound@openssh.com=<0>
+debug1: kex_ext_info_check_ver: ping@openssh.com=<0>
+debug1: SSH2_MSG_SERVICE_ACCEPT received
+debug1: SSH2_MSG_EXT_INFO received
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256>
+debug1: Authentications that can continue: publickey,password
+debug1: Next authentication method: publickey
+debug1: get_agent_identities: bound agent to hostkey
+debug1: get_agent_identities: ssh_fetch_identitylist: agent contains no identities
+debug1: Will attempt key: /home/elliot/.ssh/id_rsa 
+debug1: Will attempt key: /home/elliot/.ssh/id_ecdsa 
+debug1: Will attempt key: /home/elliot/.ssh/id_ecdsa_sk 
+debug1: Will attempt key: /home/elliot/.ssh/id_ed25519 
+debug1: Will attempt key: /home/elliot/.ssh/id_ed25519_sk 
+debug1: Trying private key: /home/elliot/.ssh/id_rsa
+debug1: Trying private key: /home/elliot/.ssh/id_ecdsa
+debug1: Trying private key: /home/elliot/.ssh/id_ecdsa_sk
+debug1: Trying private key: /home/elliot/.ssh/id_ed25519
+debug1: Trying private key: /home/elliot/.ssh/id_ed25519_sk
+debug1: Next authentication method: password
+watchman@192.168.122.1's password: 
+Authenticated to 192.168.122.1 ([192.168.122.1]:22) using "password".
+debug1: channel 0: new session [client-session] (inactive timeout: 0)
+debug1: Requesting no-more-sessions@openssh.com
+debug1: Entering interactive session.
+debug1: pledge: filesystem
+debug1: client_input_global_request: rtype hostkeys-00@openssh.com want_reply 0
+debug1: client_input_hostkeys: searching /home/elliot/.ssh/known_hosts for 192.168.122.1 / (none)
+debug1: client_input_hostkeys: searching /home/elliot/.ssh/known_hosts2 for 192.168.122.1 / (none)
+debug1: client_input_hostkeys: hostkeys file /home/elliot/.ssh/known_hosts2 does not exist
+debug1: client_input_hostkeys: no new or deprecated keys from server
+debug1: Sending environment.
+debug1: channel 0: setting env COLORTERM = "truecolor"
+debug1: channel 0: setting env LANG = "en_IN"
+debug1: pledge: fork
+Linux xbox 6.12.86+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.86-1 (2026-05-08) x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Sat May  9 22:47:24 2026 from 192.168.122.197
